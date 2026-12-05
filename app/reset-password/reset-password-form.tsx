@@ -55,9 +55,20 @@ export function ResetPasswordForm({ email, tokenHash }: { email: string; tokenHa
     if (!verified && tokenHash) {
       const { error: vErr } = await supabase.auth.verifyOtp({ type: 'recovery', token_hash: tokenHash });
       if (vErr) {
-        setBusy(false);
-        setExpired(true);
-        return;
+        // The token may have been accepted on an earlier try (then the password was refused
+        // and the page reloaded): the recovery session from that try is still in the cookies.
+        const { data } = await supabase.auth.getUser();
+        if (!data.user) {
+          setBusy(false);
+          // Only a link that is really spent or expired says so. A dropped connection or a
+          // rate limit leaves the link good: say what happened and let them press again.
+          if (vErr.status === 403 || /expired|invalid|otp/i.test(`${vErr.code ?? ''} ${vErr.message}`)) {
+            setExpired(true);
+          } else {
+            setError(`Could not check the link: ${vErr.message}. Press Save again.`);
+          }
+          return;
+        }
       }
       setVerified(true);
     }
