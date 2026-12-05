@@ -21,8 +21,8 @@ import { BrandMark } from '../brand-mark';
 // 2. RATE LIMITS ARE THE ONE ERROR THAT IS SURFACED. A 429 is a property of the project,
 //    not of the address typed in, so showing it leaks nothing, and swallowing it would
 //    be a lie: the reader would sit waiting for mail that was never sent. This matters
-//    right now, because the project has no custom SMTP and is on Supabase's shared
-//    sender at roughly two emails an hour.
+//    even with custom SMTP (Resend since November 2026): the project caps reset mail per
+//    hour and per address.
 // ─────────────────────────────────────────────────────────────────────────────────────
 
 export function ForgotPasswordForm() {
@@ -74,13 +74,12 @@ export function ForgotPasswordForm() {
               new password is on its way.
             </p>
             <div className="card">
-              {/* Not a nicety. The reset link carries a PKCE code whose verifier is stored
-                  in the browser that asked for it, so opening the mail on a different
-                  phone or a different browser genuinely fails. Saying so here is cheaper
-                  than the support ticket. */}
+              {/* Until 5 Dec 2026 this said to open the link in this browser only: the old
+                  PKCE link needed a verifier stored where it was asked for, and a reset on
+                  27 Nov died exactly that way. The email now carries a token that
+                  /reset-password checks on submit, so any browser on any device works. */}
               <p style={{ margin: '0 0 14px' }}>
-                Open the link on this device, in this browser. A reset link only works where it
-                was asked for.
+                Open the link on any phone or computer. It works once, for an hour.
               </p>
               <p style={{ margin: 0, color: 'var(--text-muted)' }}>
                 If nothing arrives in a few minutes, look in the spam folder, then try again.

@@ -21,7 +21,10 @@ import { BrandMark } from '../brand-mark';
 // ours to write. Caught by the e2e run, which sat waiting 30s for .error to appear.
 const MIN_LENGTH = 6;
 
-export function ResetPasswordForm({ email }: { email: string }) {
+// `tokenHash` is the recovery email's token (see page.tsx): it is exchanged for a session on
+// submit, once, and only then is the password saved. Without it the visitor already holds a
+// session from the old /auth/callback link.
+export function ResetPasswordForm({ email, tokenHash }: { email: string; tokenHash?: string }) {
   const router = useRouter();
   const [password, setPassword] = useState('');
   const [confirm, setConfirm] = useState('');
@@ -29,6 +32,9 @@ export function ResetPasswordForm({ email }: { email: string }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [expired, setExpired] = useState(false);
+  // A token works once. If it was exchanged but the password was then refused ("should be
+  // different from the old password"), the session it made is still good: do not ask again.
+  const [verified, setVerified] = useState(!tokenHash);
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -46,6 +52,15 @@ export function ResetPasswordForm({ email }: { email: string }) {
 
     setBusy(true);
     const supabase = createClient();
+    if (!verified && tokenHash) {
+      const { error: vErr } = await supabase.auth.verifyOtp({ type: 'recovery', token_hash: tokenHash });
+      if (vErr) {
+        setBusy(false);
+        setExpired(true);
+        return;
+      }
+      setVerified(true);
+    }
     const { error: err } = await supabase.auth.updateUser({ password });
 
     if (err) {
@@ -77,7 +92,9 @@ export function ResetPasswordForm({ email }: { email: string }) {
           </div>
           <h1>That link ran out</h1>
           <p className="sub">
-            The reset link expired while this page was open, so the new password was not saved.
+            {tokenHash
+              ? 'It has expired or it was used already, so the new password was not saved. Each reset link works once, for an hour.'
+              : 'The reset link expired while this page was open, so the new password was not saved.'}
           </p>
           <div className="card">
             <p style={{ margin: '0 0 18px' }}>Ask for a fresh one and it will only take a minute.</p>
@@ -146,7 +163,9 @@ export function ResetPasswordForm({ email }: { email: string }) {
           </button>
         </form>
         <p className="note">
-          You are signed in on this device already, so this is the last step.
+          {tokenHash
+            ? 'Saving the new password signs you in here too.'
+            : 'You are signed in on this device already, so this is the last step.'}
         </p>
       </div>
     </main>

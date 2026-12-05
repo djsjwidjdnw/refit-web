@@ -25,7 +25,27 @@ export const dynamic = 'force-dynamic';
 // it should not be: the guard it needs is "do you hold a live recovery session", which is
 // exactly the getUser() below, and a middleware bounce to /login would strand somebody who
 // by definition cannot sign in.
-export default async function ResetPasswordPage() {
+//
+// TWO WAYS IN (5 Dec 2026).
+//   ?token_hash=…&type=recovery  What the recovery email links to since 5 Dec (the template is
+//                                 set on the Supabase project, Authentication > Emails). The
+//                                 token is checked when the form is SUBMITTED, not here, for two
+//                                 reasons: it works in any browser on any device (the old PKCE
+//                                 link only worked in the browser that asked for it, which is
+//                                 how a reset on 27 Nov dead-ended), and a mail scanner that
+//                                 opens links before the reader does cannot use it up.
+//   (no token)                    The old link shape, one hop after /auth/callback made a
+//                                 session. Emails sent before 5 Dec still arrive this way.
+export default async function ResetPasswordPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ token_hash?: string; type?: string }>;
+}) {
+  const { token_hash: tokenHash, type } = await searchParams;
+  if (tokenHash && type === 'recovery') {
+    return <ResetPasswordForm email="" tokenHash={tokenHash} />;
+  }
+
   const supabase = await createClient();
   const {
     data: { user },
@@ -40,13 +60,11 @@ export default async function ResetPasswordPage() {
           </div>
           <h1>That link didn’t work</h1>
           <p className="sub">
-            It has expired, or it was used already, or it was opened in a different browser from
-            the one that asked for it. Reset links only work once, and only where they were
-            requested.
+            It has expired or it was used already. Each reset link works once, for an hour.
           </p>
           <div className="card">
             <p style={{ margin: '0 0 18px' }}>
-              Ask for a new one and open it on this device. Nothing is wrong with your account.
+              Ask for a new one. Nothing is wrong with your account.
             </p>
             <Link href="/forgot-password" className="btn btn-primary btn-block">
               Send a new link
