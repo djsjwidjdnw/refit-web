@@ -44,13 +44,20 @@ function onPixelHost(): boolean {
 //                    pathname for signed-in users and in the query after the signed-out
 //                    redirect to /signup?join=<code>.
 //   /ops/*         — operator cockpit; customer shop UUIDs in paths, zero ad value.
+//   /reset-password — the recovery email links here with ?token_hash=... (one use signs the
+//                    holder in as that account); found 11 Dec 2026, it was not blocked.
+//   /docs/*        — ?t=<upload ticket> from the app: a one-time permission to file a PDF into a
+//                    boat as the person who asked for it.
 // The hash test is belt-and-braces for a token fragment landing anywhere else (GoTrue
-// falls back to the Site URL root if a redirect_to is ever dropped).
+// falls back to the Site URL root if a redirect_to is ever dropped), and the query test
+// for any token-shaped parameter on a page not listed here.
+const BLOCKED_PATHS = ['/auth', '/ops', '/join', '/reset-password', '/docs'];
+const SECRET_PARAMS = ['join', 't', 'token', 'token_hash', 'code', 'access_token', 'refresh_token'];
 function blockedContext(pathname: string): boolean {
-  if (pathname.startsWith('/auth') || pathname.startsWith('/ops') || pathname.startsWith('/join'))
-    return true;
+  if (BLOCKED_PATHS.some((p) => pathname.startsWith(p))) return true;
   if (/(access|refresh)_token=/.test(window.location.hash)) return true;
-  if (new URLSearchParams(window.location.search).has('join')) return true;
+  const q = new URLSearchParams(window.location.search);
+  if (SECRET_PARAMS.some((k) => q.has(k))) return true;
   return false;
 }
 
