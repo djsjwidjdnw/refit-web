@@ -87,7 +87,10 @@ export default function GettingStarted() {
             <Link href="/login" className="btn btn-ghost">
               Sign in
             </Link>
-            <Link href="/signup?src=gs-nav" className="btn btn-primary">
+            {/* nav-trial: on a phone the two buttons did not fit beside the mark and stacked
+                (Sign in above the row, the trial button on two lines). The step 1 button below
+                carries the same link; Sign in stays a button here (see .nav .nav-signin). */}
+            <Link href="/signup?src=gs-nav" className="btn btn-primary nav-trial">
               Start your free trial
             </Link>
           </div>

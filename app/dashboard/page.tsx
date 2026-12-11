@@ -120,7 +120,9 @@ export default async function Dashboard({
         <div className="dash-header">
           <BrandMark lockup="compact" height={24} href="/" className="nav-brand" />
           <div className="row">
-            <span style={{ color: 'var(--text-muted)', fontSize: 14 }}>{user.email}</span>
+            <span className="dash-email" style={{ color: 'var(--text-muted)', fontSize: 14 }}>
+              <EmailText email={user.email ?? ''} />
+            </span>
             <SignOutButton />
           </div>
         </div>
@@ -275,6 +277,20 @@ export default async function Dashboard({
           </Link>
         </p>
       </main>
+    </>
+  );
+}
+
+// An address wraps after the @ or not at all: at 360 px it broke inside the domain
+// ("play.reviewer@refit-" / "iq.com") on the hyphen (visual QA, 11 Dec 2026).
+function EmailText({ email }: { email: string }) {
+  const at = email.lastIndexOf('@');
+  if (at < 0) return <>{email}</>;
+  return (
+    <>
+      {email.slice(0, at + 1)}
+      <wbr />
+      <span style={{ whiteSpace: 'nowrap' }}>{email.slice(at + 1)}</span>
     </>
   );
 }
