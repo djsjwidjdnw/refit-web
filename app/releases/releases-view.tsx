@@ -34,7 +34,8 @@ export function ReleasesView({ channel, status, problem }: { channel: string; st
       {main?.current ? (
         <section className="rel-card">
           <p className="rel-label">Latest update</p>
-          <p className="rel-big">{main.current.message ?? 'No description'}</p>
+          <p className="rel-big">{(main.current.message ?? 'No description').replace(/\s*\[put back by [^\]]*\]$/, '')}</p>
+          {/\[put back by /.test(main.current.message ?? '') ? <p className="rel-small">Put back by {/automatic/.test(main.current.message ?? '') ? 'the automatic undo' : 'Undo last update'}.</p> : null}
           <p>Went out {main.current.when}{main.current.rollout != null && main.current.rollout < 100 ? `, to ${main.current.rollout}% of phones so far` : ''}.</p>
         </section>
       ) : null}
