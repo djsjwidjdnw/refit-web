@@ -51,7 +51,8 @@ function onPixelHost(): boolean {
 // The hash test is belt-and-braces for a token fragment landing anywhere else (GoTrue
 // falls back to the Site URL root if a redirect_to is ever dropped), and the query test
 // for any token-shaped parameter on a page not listed here.
-const BLOCKED_PATHS = ['/auth', '/ops', '/join', '/reset-password', '/docs'];
+// /releases: Jon's app-update page (overnight 18 Dec 2026); an admin page, no ad value.
+const BLOCKED_PATHS = ['/auth', '/ops', '/join', '/reset-password', '/docs', '/releases'];
 const SECRET_PARAMS = ['join', 't', 'token', 'token_hash', 'code', 'access_token', 'refresh_token'];
 function blockedContext(pathname: string): boolean {
   if (BLOCKED_PATHS.some((p) => pathname.startsWith(p))) return true;
