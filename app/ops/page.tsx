@@ -3,6 +3,7 @@ import { MetricCards } from './metric-cards';
 import { ShopsTable } from './shops-table';
 import { OperatorsPanel, type OpsOperator } from './operators-panel';
 import type { OpsMetrics, OpsShop } from './types';
+import { StickerOrders, type OpsStickerOrder } from './sticker-orders';
 
 export const dynamic = 'force-dynamic';
 
@@ -10,11 +11,13 @@ export const dynamic = 'force-dynamic';
 // operator-gated RPCs, so even these fetches are DB-gated (is_platform_operator).
 export default async function OpsOverview() {
   const supabase = await createClient();
-  const [{ data: { user } }, metricsRes, shopsRes, operatorsRes] = await Promise.all([
+  const [{ data: { user } }, metricsRes, shopsRes, operatorsRes, ordersRes] = await Promise.all([
     supabase.auth.getUser(),
     supabase.rpc('ops_metrics'),
     supabase.rpc('ops_list_shops'),
     supabase.rpc('ops_list_operators'),
+    // Jon 12-17 Dec #14: the sticker store's orders
+    supabase.rpc('ops_list_sticker_orders', { _limit: 100 }),
   ]);
 
   const metrics = (metricsRes.data ?? null) as OpsMetrics | null;
@@ -40,6 +43,7 @@ export default async function OpsOverview() {
 
       <MetricCards metrics={metrics} />
       <ShopsTable shops={shops} />
+      <StickerOrders orders={(ordersRes.data ?? []) as OpsStickerOrder[]} error={!!ordersRes.error} />
       <OperatorsPanel operators={operators} isOwner={isOwner} currentUserId={currentUserId} />
     </>
   );

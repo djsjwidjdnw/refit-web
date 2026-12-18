@@ -2191,3 +2191,5 @@ html.menu-open body {
 .store-rate input { width: auto; min-height: 0; }
 .store-subtotal, .store-total { margin: 0; font-weight: 700; }
 .store-error { color: #b3261e; margin: 0; }
+.ops-orders { border-collapse: collapse; width: 100%; font-size: 14px; }
+.ops-orders th, .ops-orders td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border, #e5e5e5); vertical-align: top; }
