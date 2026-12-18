@@ -2,6 +2,12 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import { STORE_PRODUCTS, formatCad } from '@/lib/store';
 import { SUPPORT_EMAIL } from '@/lib/site-content';
+import { MAX_ROLLS, STICKER_UNIT_CENTS, storeLive } from '@/lib/store/shippingCore';
+import { StickerCheckout } from './checkout';
+
+// Jon 12-17 Dec #13/#16: with STICKER_STORE_LIVE=1 this page sells at US$25.00 a roll plus live
+// carrier shipping (./checkout, /api/store/*); until then it keeps the $35 CAD Payment Link.
+export const dynamic = 'force-dynamic';
 
 // Buy QR stickers (Jon 19-21 Nov #12). The product list is lib/store.ts; checkout is a Stripe
 // Payment Link (quantity, shipping address in Canada or the US, phone), so this page only shows
@@ -15,6 +21,7 @@ export const metadata: Metadata = {
 
 export default function Stickers() {
   const products = STORE_PRODUCTS.filter((p) => p.section === 'stickers');
+  const live = storeLive(process.env);
   return (
     <>
       <section className="container page-hero">
@@ -33,21 +40,33 @@ export default function Stickers() {
           <div className="store-copy">
             <h2>{p.name}</h2>
             <p className="store-price">
-              {formatCad(p.priceCad)} <span className="store-unit">{p.unit.toLowerCase()}</span>
+              {live ? `US$${(STICKER_UNIT_CENTS / 100).toFixed(2)}` : formatCad(p.priceCad)}{' '}
+              <span className="store-unit">{live ? `a ${p.unit.toLowerCase()}, plus shipping` : p.unit.toLowerCase()}</span>
             </p>
             <p>{p.summary}</p>
             <ul className="store-details">
-              {p.details.map((d) => (
+              {(live ? p.details.map((d) => (d.startsWith('Ships to') ? 'Ships to Canada and the US. Shipping is the carrier’s rate for your address, chosen at checkout.' : d)) : p.details).map((d) => (
                 <li key={d}>{d}</li>
               ))}
             </ul>
-            <a className="btn btn-primary btn-block store-buy" href={p.paymentLink} rel="noopener">
-              Buy stickers
-            </a>
-            <p className="store-note">
-              Choose how many rolls at checkout, which Stripe runs. Questions about an order:{' '}
-              <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.
-            </p>
+            {live ? (
+              <>
+                <StickerCheckout unitCents={STICKER_UNIT_CENTS} maxRolls={MAX_ROLLS} />
+                <p className="store-note">
+                  Payment is by Stripe, in US dollars. Questions about an order: <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.
+                </p>
+              </>
+            ) : (
+              <>
+                <a className="btn btn-primary btn-block store-buy" href={p.paymentLink} rel="noopener">
+                  Buy stickers
+                </a>
+                <p className="store-note">
+                  Choose how many rolls at checkout, which Stripe runs. Questions about an order:{' '}
+                  <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.
+                </p>
+              </>
+            )}
           </div>
         </section>
       ))}

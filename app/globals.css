@@ -2179,3 +2179,15 @@ html.menu-open body {
 @media (max-width: 900px) {
   .store-product { grid-template-columns: 1fr; gap: 24px; }
 }
+
+/* Jon 12-17 Dec #13: the sticker checkout (shown when STICKER_STORE_LIVE is on) */
+.store-checkout { display: grid; gap: 12px; margin-top: 8px; }
+.store-field { display: grid; gap: 4px; font-weight: 700; }
+.store-checkout input, .store-checkout select { font: inherit; padding: 10px 12px; border: 1px solid var(--border, #d0d0d0); border-radius: 8px; min-height: 44px; width: 100%; box-sizing: border-box; background: var(--bg, #fff); color: inherit; }
+.store-address, .store-rates { border: 1px solid var(--border, #d0d0d0); border-radius: 10px; padding: 12px; display: grid; gap: 8px; margin: 0; min-width: 0; }
+.store-address legend, .store-rates legend { font-weight: 800; padding: 0 4px; }
+.store-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.store-rate { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; min-height: 44px; cursor: pointer; }
+.store-rate input { width: auto; min-height: 0; }
+.store-subtotal, .store-total { margin: 0; font-weight: 700; }
+.store-error { color: #b3261e; margin: 0; }
