@@ -45,8 +45,8 @@ export default function About() {
               the work, while they were doing it.
             </p>
             <p className="yard-close">
-              The boat file on the home page is one of their jobs. A Nordhavn 60, and 465 parts
-              logged off it by the crew who pulled them.
+              The boat file on the home page is one of their jobs, still under way: 194 parts
+              logged off it so far by the crew who pulled them.
             </p>
           </div>
         </div>

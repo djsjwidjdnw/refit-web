@@ -79,7 +79,7 @@ export default function Home() {
           <div className="hero-cta">
             <CtaLink src="hero">Start your free trial</CtaLink>
           </div>
-          <div className="hero-note">465 parts off one teardown, on the screen below.</div>
+          <div className="hero-note">194 parts off one teardown so far, on the screen below.</div>
           <div className="hero-trust">
             <span>14 days free, then $99 to $299 a month.</span>
           </div>
@@ -149,8 +149,8 @@ export default function Home() {
               technicians who use it, on refits their crew was running at the time.
             </p>
             <p className="yard-close">
-              The boat file at the top of this page is one of their jobs. A Nordhavn 60, and 465
-              parts logged off it by the crew who pulled them.{' '}
+              The boat file at the top of this page is one of their jobs, still under way: 194
+              parts logged off it so far by the crew who pulled them.{' '}
               <Link href="/about" className="proof-link">
                 About ReFitIQ
               </Link>
