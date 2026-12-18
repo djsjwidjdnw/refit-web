@@ -65,57 +65,60 @@ export const TRIAL_DAYS = 14;
 
 // ── How it works: the eight screenshots (Jon's package, website-copy.json) ───────────────
 // Headings and captions as supplied, with Jon's two edits ("organized"; "Know who did what,
-// and when") and no em dashes. Images are cut by scripts/make-how-it-works-shots.mjs:
-// status bars cropped; names, the overdue line and "No one assigned" lines blurred.
+// and when") and no em dashes. Since 19 Dec 2026 the images are the app as it is today (the
+// same code, rendered at an iPhone's width, 402 pt at 3x, with Whitecap's real records at
+// Philbrooks), made web-ready by scripts/make-how-it-works-shots.mjs --app. Every person's
+// name, the owner and due lines and "No one assigned" are blurred before the shot.
 export const HOW_SHOTS = [
   {
-    name: '01-jobs', w1: 480, w2: 960, full: [1206, 2452],
+    name: '01-jobs', w1: 480, w2: 960, full: [1206, 2454],
     heading: 'Every job within reach',
     copy: 'Search by boat name, owner, or work order, pin key projects, and see recorded item counts and deadlines at a glance.',
-    alt: 'ReFitIQ jobs overview showing pinned projects, capture counts and due dates.',
+    alt: 'ReFitIQ jobs overview with two pinned boats at the top and the number of parts recorded on each.',
   },
   {
-    name: '02-project', w1: 480, w2: 721, full: [721, 1468],
+    name: '02-project', w1: 480, w2: 960, full: [1206, 2454],
     heading: 'Keep the whole project organized',
     copy: 'Find parts, focus on urgent work, filter by area or department, and access the tools your team needs from one project screen.',
-    alt: 'ReFitIQ project dashboard with part records, area and department filters, and QR scan access.',
+    alt: 'ReFitIQ boat file for Whitecap with its action tiles and the area and department filters above its part files.',
   },
   {
-    name: '03-gallery', w1: 330, w2: 660, full: [706, 1436],
+    name: '03-gallery', w1: 330, w2: 660, full: [1206, 2454],
     heading: 'Find the right part visually',
     copy: 'Browse project photos, filter by area, and search recorded details without scrolling through an unorganized camera roll.',
     alt: 'ReFitIQ searchable project photo gallery with labelled parts and area filters.',
   },
   {
-    name: '04-part-photos', w1: 330, w2: 660, full: [706, 1436],
+    name: '04-part-photos', w1: 330, w2: 660, full: [1206, 2454],
     heading: 'See where it came from and how it fits',
     copy: 'Keep location photos and close-up details together to help technicians reinstall with confidence.',
-    alt: 'ReFitIQ part photo viewer showing a mast location image and a vent-cover thumbnail.',
+    alt: 'ReFitIQ part photo viewer showing a fitting on the bulkhead with its sticker, above the part\'s other photos.',
   },
   {
-    name: '05-part-plan', w1: 480, w2: 960, full: [1206, 2452],
+    name: '05-part-plan', w1: 480, w2: 960, full: [1206, 2454],
     heading: 'Give every part a clear plan',
     copy: 'Identify its location, define the work required, and flag urgent items so your team knows what happens next.',
-    alt: 'ReFitIQ part details with QR reference, technician attribution and remove-and-reinstall instructions.',
+    alt: 'ReFitIQ part file where an admin has decided to replace the part, with the replacement parts marked received.',
   },
   {
-    name: '06-fasteners', w1: 480, w2: 960, full: [1206, 2452],
+    name: '06-fasteners', w1: 480, w2: 960, full: [1206, 2454],
     heading: 'Keep the small details from becoming big delays',
     copy: 'Record fastener specifications, flag replacements, and keep installation references and supporting media with the part.',
-    alt: 'ReFitIQ fastener record showing screw specifications, replacement status, storage notes and drill references.',
+    alt: 'ReFitIQ fastener lines with screw sizes and drill sizes, each with a suggested replacement and supplier links.',
   },
   {
-    name: '07-history', w1: 480, w2: 960, full: [1206, 2452],
+    name: '07-history', w1: 480, w2: 960, full: [1206, 2454],
     heading: 'Know who did what, and when',
     copy: 'Keep technician notes, condition details, and removal-to-reinstallation history together with every part.',
-    alt: 'ReFitIQ part history showing dated removal and installation entries attributed to technicians.',
+    alt: 'ReFitIQ part history with its stage and a dated thread of notes from the crew.',
   },
   {
-    // Not "191 screws": the header count's unit is not established by the screen.
-    name: '08-replacements', w1: 480, w2: 960, full: [1206, 2452],
+    // The fastener totals in the boat file's side panel: one line per fastener type, with the
+    // parts it comes from and the spare to order.
+    name: '08-replacements', w1: 480, w2: 960, full: [1206, 2454],
     heading: 'Bring replacement requirements into one list',
     copy: 'Review replacement fastener totals, trace them back to individual parts, and track what has been ordered.',
-    alt: 'ReFitIQ replacement fastener list showing quantities, source part references and ordered checkboxes.',
+    alt: 'ReFitIQ fastener totals for replacement, one line per screw type with the parts it comes from and the spare to order.',
   },
 ] as const;
 

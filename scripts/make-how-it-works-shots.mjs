@@ -20,12 +20,20 @@
 //   4. prints the intrinsic width/height of each output, which the page needs.
 //
 // Boxes are [left, top, right, bottom] in ORIGINAL pixels (before the crop).
+//
+// --app <dir> (19 Dec 2026): the shots come from the app itself instead, rendered on the web at an
+// iPhone's width (402 pt at 3x) by hardware-memory's capture script, one <name>.png each. There is no
+// status bar to crop, and every person's name is already blurred in the page before the shot, so no
+// boxes: only the sizes and formats are made here.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import sharp from 'sharp';
 
-const argv = process.argv.slice(2);
+let argv = process.argv.slice(2);
+const appAt = argv.indexOf('--app');
+const APP = appAt >= 0 ? argv[appAt + 1] : null;
+if (appAt >= 0) argv = argv.filter((_, i) => i !== appAt && i !== appAt + 1);
 const onlyAt = argv.indexOf('--only');
 const ONLY = onlyAt >= 0 ? argv.slice(onlyAt + 1) : null;
 const pos = onlyAt >= 0 ? argv.slice(0, onlyAt) : argv;
@@ -77,7 +85,8 @@ const SHOTS = [
 fs.mkdirSync(OUT, { recursive: true });
 const metaPath = path.join(OUT, 'shots.json');
 const meta = ONLY && fs.existsSync(metaPath) ? JSON.parse(fs.readFileSync(metaPath, 'utf8')) : [];
-for (const s of SHOTS) {
+for (const s0 of SHOTS) {
+  const s = APP ? { ...s0, src: path.join(APP, `${s0.name}.png`), top: 0, blur: [] } : s0;
   if (ONLY && !ONLY.includes(s.name)) continue;
   const src = s.src ?? path.join(SRC, s.file);
   // A new source can change the 2x width (02 went 960 -> 721): clear this shot's old files.
