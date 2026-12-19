@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { SiteAnalytics } from './site-analytics';
-import { SpeedInsights } from '@vercel/speed-insights/next';
+import { SiteAnalytics, SiteSpeedInsights } from './site-analytics';
 import { MetaPixel } from './meta-pixel';
 import './globals.css';
 
@@ -55,7 +54,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             the custom funnel events in lib/analytics.ts need Pro. Tokens in a URL are
             taken out before anything is sent (site-analytics.tsx). */}
         <SiteAnalytics />
-        <SpeedInsights />
+        <SiteSpeedInsights />
         {/* NOT cookieless (sets _fbp) — see app/meta-pixel.tsx. */}
         <MetaPixel />
       </body>

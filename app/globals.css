@@ -2213,3 +2213,30 @@ html.menu-open body {
 .rel-list li { margin: 0 0 8px; overflow-wrap: anywhere; }
 .rel-details { font-size: 18px; color: var(--text-muted); }
 .rel-details summary { cursor: pointer; font-weight: 800; color: var(--text); }
+
+/* Batch 3: the owner portal (app/portal/[token]) */
+.portal { padding: 28px 0 60px; }
+.portal h1 { margin: 4px 0; font-size: clamp(28px, 6vw, 40px); }
+.portal h2 { margin: 28px 0 10px; font-size: 20px; }
+.portal-shop { color: var(--muted, #a1a1aa); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; font-size: 13px; }
+.portal-sub, .portal-status, .portal-area { color: var(--muted, #a1a1aa); }
+.portal-status { margin-top: 6px; font-weight: 600; }
+.portal-progress { margin-top: 22px; }
+.portal-bar { height: 12px; border-radius: 99px; background: rgba(255, 255, 255, 0.1); overflow: hidden; }
+.portal-bar span { display: block; height: 100%; background: var(--accent, #ff8a3d); }
+.portal-counts { display: flex; flex-wrap: wrap; gap: 8px 18px; list-style: none; padding: 0; margin: 12px 0 0; }
+.portal-parts { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.portal-parts li { display: flex; gap: 12px; align-items: flex-start; padding: 10px; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 12px; min-width: 0; }
+.portal-parts img, .portal-nophoto { width: 84px; height: 84px; object-fit: cover; border-radius: 8px; flex: none; background: rgba(255, 255, 255, 0.06); }
+.portal-parts li > div { min-width: 0; }
+.portal-part { font-weight: 700; overflow-wrap: anywhere; }
+.portal-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.portal-stage, .portal-decision { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 99px; border: 1px solid rgba(255, 255, 255, 0.2); }
+.portal-stage.s-installed_commissioned { border-color: #22c55e; color: #4ade80; }
+.portal-stage.s-ready_for_install { border-color: #eab308; color: #facc15; }
+.portal-stage.s-removed_decommissioned { border-color: #f87171; color: #fca5a5; }
+.portal-prices table { width: 100%; max-width: 560px; border-collapse: collapse; }
+.portal-prices td { padding: 6px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+.portal-prices .num { text-align: right; white-space: nowrap; padding-left: 12px; }
+.portal-foot { margin-top: 36px; color: var(--muted, #a1a1aa); font-size: 14px; }
+.portal-gone { padding: 60px 0; max-width: 560px; }
