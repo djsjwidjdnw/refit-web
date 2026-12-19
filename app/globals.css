@@ -2213,3 +2213,10 @@ html.menu-open body {
 .rel-list li { margin: 0 0 8px; overflow-wrap: anywhere; }
 .rel-details { font-size: 18px; color: var(--text-muted); }
 .rel-details summary { cursor: pointer; font-weight: 800; color: var(--text); }
+
+/* Batch 3: the page waits for its words in the visitor's language (app/components/site-language.tsx) */
+.i18n-pending body { visibility: hidden; }
+.site-lang { display: inline-flex; margin: 10px 0; }
+.site-lang select { background: transparent; color: inherit; border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 8px; padding: 6px 10px; font: inherit; }
+.site-lang select option { color: #111; }
+.site-lang .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

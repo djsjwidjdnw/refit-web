@@ -1,3 +1,4 @@
+import { SiteLanguageRunner } from './components/site-language';
 import type { Metadata, Viewport } from 'next';
 import { SiteAnalytics } from './site-analytics';
 import { SpeedInsights } from '@vercel/speed-insights/next';
@@ -46,11 +47,19 @@ export const viewport: Viewport = {
   themeColor: '#0e0e10',
 };
 
+// Batch 3: a visitor whose language we have sees the page only once its words are in (site-language.tsx);
+// Jon's release page and ops stay in English.
+const LANG_HEAD = `(function(){try{var p=location.pathname;if(/^\\/(releases|ops)(\\/|$)/.test(p))return;var c=localStorage.getItem('site-lang');if(c==='en')return;var l=String(c||(navigator.languages&&navigator.languages[0])||navigator.language||'en').toLowerCase();if(/^(fr|es|zh)/.test(l))document.documentElement.classList.add('i18n-pending');}catch(e){}})();`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: LANG_HEAD }} />
+      </head>
       <body>
         {children}
+        <SiteLanguageRunner />
         {/* Cookieless, no consent banner required. Pageviews work on every Vercel plan;
             the custom funnel events in lib/analytics.ts need Pro. Tokens in a URL are
             taken out before anything is sent (site-analytics.tsx). */}

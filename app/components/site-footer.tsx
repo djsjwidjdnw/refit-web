@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { StoreBadges } from './store-badges';
+import { SiteLanguagePicker } from './site-language';
 import { PRIVACY_URL } from '@/lib/stores';
 import { ACCOUNT_DELETION_URL, SITE_PAGES, SUPPORT_EMAIL } from '@/lib/site-content';
 
@@ -25,6 +26,7 @@ export function SiteFooter() {
           <a href={ACCOUNT_DELETION_URL}>Delete your account</a>
           <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>
         </div>
+        <SiteLanguagePicker />
         <div>© {new Date().getFullYear()} ReFitIQ · refit-iq.com</div>
       </div>
     </footer>
