@@ -38,6 +38,9 @@ async function translate(code) {
     `You translate the website of ReFitIQ, a phone app for boatyards and refit shops (also auto and construction shops), into ${name}. The readers are shop owners deciding whether to try it.\n` +
     `Rules: plain, short, confident sentences, as in the English; no dashes as punctuation (no em or en dashes); keep ReFitIQ, Philbrook's Boatyard, Sidney BC, App Store, Google Play, prices ($99, $299), e-mail addresses and URLs exactly; address the reader with ${register}; keep the trade terms: ${JSON.stringify(GLOSS.langs?.[code] ?? {})}.\n` +
     `A string can be a button, a menu item, a heading or a sentence; "at" is the page it is on. Return {"t": [{"s": "<the English exactly as given>", "tr": "<${name}>"}]}, one pair per string.`;
+  // French typography: a no-break space before : ; ? ! \u00BB and after \u00AB, so a line never starts with ":"
+  // (21 Dec 2026; the app's dictionaries get the same in scripts/i18n/hyphenate.mjs)
+  const frenchSpaces = (c, v) => (c === 'fr' ? v.replace(/ ([:;?!\u00BB])/g, '\u00A0$1').replace(/\u00AB /g, '\u00AB\u00A0') : v);
   let done = 0, rejected = 0;
   for (let i = 0; i < todo.length; i += 80) {
     const chunk = todo.slice(i, i + 80);
@@ -45,7 +48,7 @@ async function translate(code) {
     for (const s of chunk) {
       if (valid(s, got[s])) { have[s] = got[s].trim(); done++; } else rejected++;
     }
-    fs.writeFileSync(file, JSON.stringify(Object.fromEntries(Object.keys(have).filter((k) => k in strings).sort().map((k) => [k, have[k]])), null, 1) + '\n');
+    fs.writeFileSync(file, JSON.stringify(Object.fromEntries(Object.keys(have).filter((k) => k in strings).sort().map((k) => [k, frenchSpaces(code, have[k])])), null, 1) + '\n');
   }
   console.log(`${code}: ${done} new, ${rejected} kept in English, ${Object.keys(have).length}/${Object.keys(strings).length}`);
 }
