@@ -20,6 +20,8 @@ export function SiteFooter() {
           ))}
           <Link href="/getting-started">Getting started</Link>
           <Link href="/login">Sign in</Link>
+          {/* Batch 3 (21 Dec 2026): the app itself in the browser; a plain link, it is not a Next page */}
+          <a href="/app">ReFitIQ on a computer</a>
         </nav>
         <div className="footer-links">
           <a href={PRIVACY_URL}>Privacy policy</a>
