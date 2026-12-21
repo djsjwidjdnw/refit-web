@@ -22,7 +22,8 @@ export function ReleasesView({ channel, status, problem }: { channel: string; st
   const [step, setStep] = useState<'idle' | 'confirm' | 'done'>('idle');
   const [result, setResult] = useState<UndoResult | null>(null);
   const [busy, start] = useTransition();
-  const main = status?.runtimes.find((r) => r.runtime === '1.7.0') ?? status?.runtimes.find((r) => r.current);
+  // the newest app version that has an update (1.8.0 from 21 Dec 2026, else 1.7.0)
+  const main = status?.runtimes.find((r) => r.runtime === '1.8.0' && r.current) ?? status?.runtimes.find((r) => r.runtime === '1.7.0') ?? status?.runtimes.find((r) => r.current);
   const back = main?.undoGoesTo;
   const paused = status?.guard && !status.guard.armed;
 
