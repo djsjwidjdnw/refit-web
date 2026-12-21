@@ -21,9 +21,8 @@ export const SITE_LANGS: { code: string; native: string }[] = [
   { code: 'hi', native: 'हिन्दी' },
 ];
 const KEY = 'site-lang';
-// the languages whose site dictionary is made (public/i18n/site/<code>.json); the rest follow once
-// scripts/i18n-site-translate.mjs has run for them (19 Dec: the OpenAI account ran out of credit)
-export const SITE_READY = new Set(['en', 'fr', 'es', 'zh-Hans', 'zh-Hant']);
+// the languages whose site dictionary is made (public/i18n/site/<code>.json): all eleven since 21 Dec 2026
+export const SITE_READY = new Set(SITE_LANGS.map((l) => l.code));
 
 /** The browser's languages -> ours (Chinese by script, then region); anything else is English. */
 export function matchSiteLanguage(tags: readonly string[]): string {
