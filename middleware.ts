@@ -7,7 +7,8 @@ export async function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
-    // Run on all routes except static assets / images and the auth callback.
+    // Run on all routes except static assets / images, the auth callback and the desktop web app
+    // (/app: a static export with its own sign-in; Batch 3, 21 Dec 2026).
     //
     // `auth/` MUST be excluded, and for a sharper reason than performance.
     // updateSession calls getUser() on every matched request. When a browser carries a
@@ -40,7 +41,7 @@ export const config = {
     // middleware first. That is Vercel's own documented cause of undercounted
     // pageviews, and it is the leading suspect for 127 ad clicks logging only 46
     // landing-page views.
-    '/((?!_next/static|_next/image|_vercel|auth/|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
+    '/((?!_next/static|_next/image|_vercel|auth/|app/|app$|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
     // ALWAYS run on the operator cockpit — even for image-like paths (e.g. /ops/shops/x.png,
     // which the [id] route would otherwise match) — so the /ops web gate is never bypassed.
     '/ops/:path*',

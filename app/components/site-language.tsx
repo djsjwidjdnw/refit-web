@@ -70,6 +70,20 @@ function translateTree(root: Node, dict: Record<string, string>) {
         n = walker.nextSibling() ?? nextOutside(walker);
         continue;
       }
+      // a date marked by the page (<time dateTime data-i18n-date>) is written in the page's language
+      if (el.tagName === 'TIME' && el.hasAttribute('data-i18n-date') && !el.hasAttribute('data-i18n-done')) {
+        const at = new Date(el.getAttribute('datetime') ?? '');
+        if (!Number.isNaN(at.getTime())) {
+          try {
+            el.textContent = new Intl.DateTimeFormat(document.documentElement.lang || 'en', { day: 'numeric', month: 'short', year: 'numeric' }).format(at);
+            el.setAttribute('data-i18n-done', '');
+          } catch {
+            /* an unknown locale keeps the server's date */
+          }
+        }
+        n = walker.nextSibling() ?? nextOutside(walker);
+        continue;
+      }
       for (const a of ATTRS) {
         const v = el.getAttribute(a);
         if (v) {

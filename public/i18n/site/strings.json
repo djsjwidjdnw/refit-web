@@ -110,7 +110,8 @@
   "/no-such-page"
  ],
  "About ReFitIQ": [
-  "/"
+  "/",
+  "/portal"
  ],
  "Add a": [
   "/getting-started"
@@ -172,6 +173,9 @@
  "Automotive": [
   "/industries",
   "/signup"
+ ],
+ "Back on": [
+  "/portal (a part's stage: put back on the boat; a label after a count, as in \"3 Back on\"; no date follows)"
  ],
  "Back to home": [
   "/getting-started"
@@ -259,6 +263,9 @@
  ],
  "Common questions": [
   "/getting-started"
+ ],
+ "Completion report": [
+  "/portal"
  ],
  "Component": [
   "/getting-started"
@@ -407,6 +414,9 @@
  "Find the right part visually": [
   "/how-it-works"
  ],
+ "Finished": [
+  "/portal (the refit was finished; written just before the date it finished)"
+ ],
  "Flag anything that needs replacing as you go. Capture it on the way out and reassembly reads straight off the record.": [
   "/getting-started"
  ],
@@ -546,6 +556,9 @@
  "In the app, open": [
   "/getting-started"
  ],
+ "In the shop since": [
+  "/portal (the boat has been in the repair shop since; written just before the date)"
+ ],
  "Industries": [
   "/",
   "/how-it-works",
@@ -567,6 +580,9 @@
  "Invite your crew": [
   "/getting-started"
  ],
+ "Issued": [
+  "/portal (the completion report was issued; written just before the date)"
+ ],
  "It has expired or it was used already. Each reset link works once, for an hour.": [
   "/reset-password"
  ],
@@ -575,6 +591,9 @@
  ],
  "It is on the App Store and Google Play.": [
   "/about"
+ ],
+ "It may have been stopped by the shop, or typed wrong. Ask the shop for a new one.": [
+  "/portal"
  ],
  "Join your shop on ReFitIQ": [
   "/join/NOTACODE"
@@ -602,6 +621,9 @@
  ],
  "Keep the whole project organized": [
   "/how-it-works"
+ ],
+ "Kept with ReFitIQ.": [
+  "/portal"
  ],
  "Know who did what, and when": [
   "/how-it-works"
@@ -691,6 +713,9 @@
  "Nothing. Fourteen days with every feature switched on and every tech on your crew. You are not billed during it, and you are not billed after it unless you pick a plan. Signing up takes a shop name, a work email and a password.": [
   "/pricing"
  ],
+ "Off and back on": [
+  "/portal (the decision for a part: it is taken off the boat and put back later)"
+ ],
  "On this page": [
   "/getting-started"
  ],
@@ -727,11 +752,17 @@
   "/stickers",
   "/no-such-page"
  ],
+ "Open the PDF": [
+  "/portal"
+ ],
  "Open the job and work the record in reverse. Every part is filed under its area and its component, with the fasteners and the photographs on it. Nobody has to remember which bolt went where.": [
   "/getting-started"
  ],
  "Other shops": [
   "/industries"
+ ],
+ "Part": [
+  "/portal"
  ],
  "Parts": [
   "/getting-started"
@@ -765,6 +796,9 @@
  "Pick your trade when you sign up. 14 days free.": [
   "/industries"
  ],
+ "Prices": [
+  "/portal"
+ ],
  "Prices in US dollars. Annual billing is two months free. Add-on seats are $": [
   "/pricing"
  ],
@@ -795,6 +829,9 @@
  ],
  "Pro": [
   "/pricing"
+ ],
+ "Progress": [
+  "/portal"
  ],
  "Put in the email you signed up with and we will send you a link to set a new one.": [
   "/forgot-password"
@@ -906,6 +943,9 @@
   "/getting-started",
   "/no-such-page"
  ],
+ "Ready to go back": [
+  "/portal"
+ ],
  "Real screens from the app. Not mockups.": [
   "/"
  ],
@@ -915,14 +955,26 @@
  "Record fastener specifications, flag replacements, and keep installation references and supporting media with the part.": [
   "/how-it-works"
  ],
+ "Recorded": [
+  "/portal"
+ ],
  "Refits and repowers that run past the season and change hands between techs while the boat sits open. ReFitIQ was built in one: Philbrook’s Boatyard in Sidney, British Columbia. The app speaks in vessels and their areas, and carries a list of hundreds of marine hardware terms with their definitions.": [
   "/industries"
+ ],
+ "Refurbished": [
+  "/portal"
  ],
  "Remembered it?": [
   "/forgot-password"
  ],
  "Remove them in Team. Their work stays on the job, attributed to them.": [
   "/getting-started"
+ ],
+ "Removed": [
+  "/portal"
+ ],
+ "Replaced": [
+  "/portal"
  ],
  "Replacements and their fasteners add up across the whole job, traced back to each part, with what is already ordered ticked off.": [
   "/"
@@ -1071,6 +1123,9 @@
  "Start your free trial | ReFitIQ": [
   "/signup"
  ],
+ "Stays on": [
+  "/portal (the decision for a part: it is not removed from the boat)"
+ ],
  "Stickers": [
   "/",
   "/how-it-works",
@@ -1083,8 +1138,14 @@
   "/stickers",
   "/no-such-page"
  ],
+ "Subtotal": [
+  "/portal"
+ ],
  "Tap": [
   "/getting-started"
+ ],
+ "Tax": [
+  "/portal"
  ],
  "Team": [
   "/getting-started"
@@ -1141,6 +1202,9 @@
  "The part we can count": [
   "/pricing"
  ],
+ "The parts": [
+  "/portal"
+ ],
  "The people ordering what goes back on.": [
   "/features"
  ],
@@ -1158,6 +1222,9 @@
  ],
  "The same app on both, free to download. Your shop's plan covers your crew.": [
   "/get-the-app"
+ ],
+ "The shop can stop this link at any time.": [
+  "/portal"
  ],
  "The stickers the app scans. Put one on each part as it comes off and scan it to open the part file.": [
   "/stickers"
@@ -1200,6 +1267,12 @@
  ],
  "This is the step that decides who sees which jobs. It takes about a minute.": [
   "/getting-started"
+ ],
+ "This link is not open": [
+  "/portal"
+ ],
+ "Total": [
+  "/portal"
  ],
  "Track. Tag. Reinstall.": [
   "/"
@@ -1282,6 +1355,9 @@
  "Your data": [
   "/contact"
  ],
+ "Your shop": [
+  "/portal"
+ ],
  "Your techs photograph each part where it sits and put a sticker on it. Months later, whoever puts it back scans the sticker and sees all of it. These are real screens from a refit at Philbrook's Boatyard.": [
   "/how-it-works"
  ],
@@ -1311,6 +1387,9 @@
  ],
  "days, every feature, every tech on your crew.": [
   "/pricing"
+ ],
+ "due": [
+  "/portal (a boat's target finish date, written just before the date, as in \"due 29 Jan 2027\"; NOT money owed)"
  ],
  "e.g. Bradshaw Marine": [
   "/signup"

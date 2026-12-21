@@ -1,5 +1,24 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // The desktop web app (Batch 3, 21 Dec 2026): the ReFitIQ app itself, exported for the web by
+  // hardware-memory/scripts/desktop/build.sh into public/app. Its files are served as they are; every
+  // other /app/* address is one of the app's own screens, so it gets the app's index.html and the app's
+  // router takes it from there. Not indexed: it is a signed-in tool, not a page.
+  async rewrites() {
+    return {
+      fallback: [
+        { source: '/app', destination: '/app/index.html' },
+        { source: '/app/:path*', destination: '/app/index.html' },
+      ],
+    };
+  },
+  async headers() {
+    return [
+      { source: '/app', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
+      { source: '/app/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
+      { source: '/app/_expo/static/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
+    ];
+  },
   async redirects() {
     return [
       // refit-iq.com/android: the Android APK, for installing outside Google Play.

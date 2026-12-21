@@ -9,6 +9,9 @@ export const dynamic = 'force-dynamic';
 export const metadata: Metadata = { title: 'Your boat · ReFitIQ', robots: { index: false, follow: false } };
 
 const day = (s: string | null | undefined) => (s ? new Date(s).toLocaleDateString('en-CA', { day: 'numeric', month: 'short', year: 'numeric' }) : '');
+// Batch 3: a date the site's language runner re-writes in the visitor's language (site-language.tsx);
+// every label is its own text so the site's dictionary can swap it.
+const When = ({ at }: { at: string | null | undefined }) => (at ? <time dateTime={at} data-i18n-date="">{day(at)}</time> : null);
 
 export default async function OwnerPortal({ params }: { params: Promise<{ token: string }> }) {
   const { token } = await params;
@@ -41,8 +44,21 @@ export default async function OwnerPortal({ params }: { params: Promise<{ token:
           <h1>{d.boat.name}</h1>
           {d.boat.vessel ? <div className="portal-sub">{d.boat.vessel}</div> : null}
           <div className="portal-status">
-            {d.boat.completed_at ? `Finished ${day(d.boat.completed_at)}` : `In the shop since ${day(d.boat.started)}`}
-            {!d.boat.completed_at && d.boat.due_date ? ` · due ${day(d.boat.due_date)}` : ''}
+            {d.boat.completed_at ? (
+              <>
+                <span>Finished</span> <When at={d.boat.completed_at} />
+              </>
+            ) : (
+              <>
+                <span>In the shop since</span> <When at={d.boat.started} />
+              </>
+            )}
+            {!d.boat.completed_at && d.boat.due_date ? (
+              <>
+                {' · '}
+                <span>due</span> <When at={d.boat.due_date} />
+              </>
+            ) : null}
           </div>
         </header>
 
@@ -63,7 +79,7 @@ export default async function OwnerPortal({ params }: { params: Promise<{ token:
           <section className="portal-report">
             <h2>Completion report</h2>
             <p>
-              Issued {day(d.report?.final_at)}.{' '}
+              <span>Issued</span> <When at={d.report?.final_at} />.{' '}
               <a href={reportUrl} target="_blank" rel="noopener noreferrer">
                 Open the PDF
               </a>
@@ -108,7 +124,9 @@ export default async function OwnerPortal({ params }: { params: Promise<{ token:
         ) : null}
 
         <section>
-          <h2>The parts ({total})</h2>
+          <h2>
+            <span>The parts</span> ({total})
+          </h2>
           <ul className="portal-parts">
             {d.parts.map((p) => (
               <li key={p.number}>
@@ -134,7 +152,7 @@ export default async function OwnerPortal({ params }: { params: Promise<{ token:
         </section>
 
         <footer className="portal-foot">
-          Kept with <Link href="/">ReFitIQ</Link>. The shop can stop this link at any time.
+          <Link href="/">Kept with ReFitIQ.</Link> <span>The shop can stop this link at any time.</span>
         </footer>
       </div>
     </main>

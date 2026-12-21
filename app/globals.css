@@ -1462,6 +1462,12 @@ table.roles td {
   font-weight: 800;
   white-space: nowrap;
 }
+/* Batch 3: a translated link can be twice the English; on a phone it wraps instead of widening the
+   page (the 360 px sweep, 21 Dec 2026). English keeps its one line. */
+html:not([lang="en"]) .proof-link {
+  white-space: normal;
+  overflow-wrap: break-word;
+}
 
 /* The cost-of-the-moment list. Four concrete lines instead of a paragraph —
    someone reading this in their own shop is scanning for
@@ -1621,6 +1627,14 @@ table.roles td {
   .sticky-cta .btn {
     padding: 11px 18px;
     white-space: nowrap;
+  }
+  /* Batch 3: a translated button can be twice the English ("Starten Sie Ihren kostenlosen Test"): it
+     wraps onto two lines inside the bar instead of pushing past the screen (360 px sweep, 21 Dec 2026) */
+  html:not([lang="en"]) .sticky-cta .btn {
+    white-space: normal;
+    text-align: center;
+    min-width: 0;
+    max-width: 58%;
   }
 }
 @media (prefers-reduced-motion: reduce) {
